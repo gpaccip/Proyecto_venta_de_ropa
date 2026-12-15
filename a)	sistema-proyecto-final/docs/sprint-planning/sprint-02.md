@@ -1,1 +1,4 @@
-Se completó la verificación de casos de prueba funcionales del Milestone M1, culminando con la compuerta TSK-05.3.
+Semana 2 (Días 8–14)      
+[     SPRINT 2     ]
+CONSTRUCCIÓN I            
+- Stock, Kardex, Alertas y Auditoría Inmutable     
