@@ -1,3 +1,4 @@
+// RegistrarVentaHandler.php
 <?php
 namespace Sysell\Application\Ventas;
 
