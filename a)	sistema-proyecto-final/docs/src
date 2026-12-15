@@ -1,1 +1,40 @@
+<?php
+namespace Sysell\Application\Ventas;
 
+use DomainException;
+use Sysell\Domain\InventarioRepositoryInterface;
+use Sysell\Domain\VentaRepositoryInterface;
+
+class RegistrarVentaHandler
+{
+    public function __construct(
+        private InventarioRepositoryInterface $inventarioRepo,
+        private VentaRepositoryInterface $ventaRepo
+    ) {}
+
+    public function ejecutar(string $sku, int $localId, int $cantidad): array
+    {
+        if ($cantidad <= 0) {
+            throw new DomainException('La cantidad debe ser mayor a cero', 400);
+        }
+
+        // RNF-08: Bloqueo pesimista SELECT ... FOR UPDATE dentro de transacción ACID
+        $item = $this->inventarioRepo->obtenerConBloqueo($sku, $localId);
+        if (!$item || $item['stock_actual'] < $cantidad) {
+            throw new DomainException('Stock insuficiente en el local seleccionado', 409);
+        }
+
+        // RNF-14: Anti Price Tampering — siempre usa precio_venta del servidor
+        $precioOficial = (float) $item['precio_venta'];
+        $total = $precioOficial * $cantidad;
+
+        $this->inventarioRepo->descontarStock($sku, $localId, $cantidad);
+        $ticketId = $this->ventaRepo->guardarVenta($sku, $localId, $cantidad, $total);
+
+        return [
+            'ticket_id' => $ticketId,
+            'total'     => $total,
+            'leyenda'   => 'Comprobante interno sin validez tributaria SUNAT',
+        ];
+    }
+}
