@@ -4,9 +4,9 @@ Equipo de Desarrollo
 
 Integrante / Rol Oficial / Responsabilidades Clave
 
-Johan Anibal Mamani Catacora / Product Owner / Jefe de Proyecto
-Aron Rene Cachicatari Quito / Líder Técnico / Desarrollador Full-Stack
-Luis Fernando Condori Caljaro / Analista Funcional / Diseñador UI/UX
+Johan Anibal Mamani Catacora / Product Owner / Jefe de Proyecto 
+Aron Rene Cachicatari Quito / Líder Técnico / Desarrollador Full-Stack 
+Luis Fernando Condori Caljaro / Analista Funcional / Diseñador UI/UX 
 Giorgini Disalvatore Pacci Perez / Analista QA / Scrum Master
 
 Contexto del Proyecto
