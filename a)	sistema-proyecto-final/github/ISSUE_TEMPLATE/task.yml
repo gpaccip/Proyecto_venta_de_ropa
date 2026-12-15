@@ -1,1 +1,30 @@
-
+name: Tarea Técnica (Task)
+description: Subtarea técnica vinculada a una Historia de Usuario del Sprint
+title: "[TSK-XXX]: "
+labels: ["task"]
+body:
+  - type: input
+    id: parent_hu
+    attributes:
+      label: Historia de Usuario padre
+      placeholder: "Ej. Relacionado con #1 (HU-003)"
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo SYSELL Web
+      options:
+        - M1-Auth
+        - M2-Inventario
+        - M3-Ventas-POS
+        - QA-Testing
+        - DevOps-CI
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción técnica y entregable esperado
+    validations:
+      required: true
