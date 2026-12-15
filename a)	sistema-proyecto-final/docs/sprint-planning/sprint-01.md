@@ -1,1 +1,4 @@
-Se completó la verificación integral de backend, contratos API y seguridad RBAC/IDOR culminando con la compuerta TSK-05.3 y dejando el corte listo.
+ Semana 1 (Días 1–7)
+ [    SPRINT 1    ] 
+ELABORACIÓN
+- Auth, RBAC, Catálogos y Prendas/Variantes  
