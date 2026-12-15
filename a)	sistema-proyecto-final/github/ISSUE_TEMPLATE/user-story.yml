@@ -1,4 +1,40 @@
-1.-
-2.-
-3.-
-4.-
+name: Historia de Usuario (User Story)
+description: Crear una nueva Historia de Usuario bajo criterios INVEST y BDD
+title: "[HU-XXX]: "
+labels: ["user-story", "backlog"]
+body:
+  - type: input
+    id: rf
+    attributes:
+      label: Requerimiento Funcional / No Funcional vinculado
+      placeholder: "Ej. RF-44, RNF-08, RNF-14"
+    validations:
+      required: true
+  - type: textarea
+    id: historia
+    attributes:
+      label: Narrativa (Como / Quiero / Para)
+      value: |
+        **Como** [Rol]
+        **Quiero** [Capacidad]
+        **Para** [Beneficio de negocio]
+    validations:
+      required: true
+  - type: textarea
+    id: gherkin
+    attributes:
+      label: Criterios de Aceptación (Gherkin)
+      placeholder: "Given ... When ... Then ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: invest
+    attributes:
+      label: Verificación INVEST y DoR
+      options:
+        - label: Independiente, Negociable y Valiosa
+          required: true
+        - label: Estimable en Story Points (Fibonacci)
+          required: true
+        - label: Pequeña (cabe en 1 Sprint) y Verificable (Testable)
+          required: true
