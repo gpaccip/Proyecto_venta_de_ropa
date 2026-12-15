@@ -1,6 +1,30 @@
-# Name
-Reporte de Defecto QA (Bug)	
-# About
-Reportar una falla funcional, de seguridad OWASP o de contrato OpenAPI	
-# Label
-bug
+name: Reporte de Defecto (Bug Report)
+description: Reportar un fallo detectado en QA o en ejecución del MVP
+title: "[BUG]: "
+labels: ["bug", "qa"]
+body:
+  - type: dropdown
+    id: severidad
+    attributes:
+      label: Severidad (Protocolo HRT)
+      options:
+        - "[Bloqueante] P0/P1 - Seguridad, SQL o regla de negocio"
+        - "[Importante] P2 - Arquitectura o cobertura faltante"
+        - "[Nit] P3 - Estilo o mejora menor"
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Enviar POST /api/v1/ventas con precio_unitario = 0.01
+        2. Observar respuesta...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado_actual
+    attributes:
+      label: Resultado Esperado vs. Resultado Obtenido
+    validations:
+      required: true
